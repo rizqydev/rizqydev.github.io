@@ -1,0 +1,47 @@
+<svg viewBox="0 0 700 380" xmlns="http://www.w3.org/2000/svg" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; rx: 8; }
+      .header { font-weight: bold; font-size: 14px; fill: #1e293b; }
+      .subtext { font-size: 12px; fill: #64748b; }
+      .arrow { stroke: #64748b; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .highlight { fill: #eff6ff; stroke: #3b82f6; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="700" height="380" fill="#ffffff" rx="12"/>
+
+  <!-- Call Stack Box -->
+  <rect x="230" y="20" width="240" height="70" class="box highlight"/>
+  <text x="350" y="45" text-anchor="middle" class="header">Call Stack</text>
+  <text x="350" y="65" text-anchor="middle" class="subtext">Synchronous code execution</text>
+
+  <!-- Web APIs Box -->
+  <rect x="180" y="150" width="340" height="70" class="box"/>
+  <text x="350" y="175" text-anchor="middle" class="header">Web APIs / Node Environment</text>
+  <text x="350" y="195" text-anchor="middle" class="subtext">setTimeout, fetch, DOM events (Async background)</text>
+
+  <!-- Microtask Queue -->
+  <rect x="40" y="270" width="280" height="70" class="box"/>
+  <text x="180" y="295" text-anchor="middle" class="header">Microtask Queue (High Priority)</text>
+  <text x="180" y="315" text-anchor="middle" class="subtext">Promises (.then), queueMicrotask</text>
+
+  <!-- Macrotask Queue -->
+  <rect x="380" y="270" width="280" height="70" class="box"/>
+  <text x="520" y="295" text-anchor="middle" class="header">Macrotask Queue (Low Priority)</text>
+  <text x="520" y="315" text-anchor="middle" class="subtext">setTimeout, setInterval, I/O</text>
+
+  <!-- Arrows -->
+  <path d="M 320 90 L 320 145" class="arrow"/>
+  <path d="M 380 145 L 380 90" class="arrow"/>
+  <text x="400" y="123" class="subtext" font-size="11">Event Loop</text>
+
+  <path d="M 280 220 L 180 265" class="arrow"/>
+  <path d="M 440 220 L 520 265" class="arrow"/>
+
+  <path d="M 150 270 L 280 90" class="arrow" stroke-dasharray="4"/>
+</svg>
